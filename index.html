@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>I'm So Sorry 🥺❤️</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Cute Rounded Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Pacifico&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Custom Fonts & Soft Pastel Palette */
+        :root {
+            --bg-cream: #FFF9F5;
+            --blush-pink: #FFD6E0;
+            --soft-pink: #FFACC7;
+            --deep-rose: #FF6B95;
+            --soft-lavender: #E7D8FF;
+            --warm-text: #5E4B56;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(135deg, #FFF9F5 0%, #FFEFF4 50%, #F4ECFF 100%);
+            color: var(--warm-text);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        .font-script {
+            font-family: 'Pacifico', cursive;
+        }
+
+        .font-display {
+            font-family: 'Quicksand', sans-serif;
+        }
+
+        /* Parallax Layer Transitions */
+        .parallax-layer {
+            will-change: transform;
+            transition: transform 0.15s cubic-bezier(0.22, 1, 0.36, 1);
+            pointer-events: none;
+        }
+
+        /* Floating gentle bobbing animation */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-14px) rotate(4deg); }
+        }
+
+        @keyframes floatReverse {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(12px) rotate(-4deg); }
+        }
+
+        .animate-float-slow {
+            animation: floatSlow 5s ease-in-out infinite;
+        }
+
+        .animate-float-reverse {
+            animation: floatReverse 6s ease-in-out infinite;
+        }
+
+        /* Scroll Reveal Animation */
+        .reveal-card {
+            opacity: 0;
+            transform: translateY(35px) scale(0.97);
+            transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal-card.visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        /* Glassmorphism Pastel Cards */
+        .pastel-card {
+            background: rgba(255, 255, 255, 0.78);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 2px solid rgba(255, 214, 224, 0.8);
+            box-shadow: 0 15px 35px -10px rgba(255, 143, 177, 0.22);
+        }
+
+        /* Flip / Tap Love Note Card */
+        .love-note {
+            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .love-note:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 14px 28px -8px rgba(255, 107, 149, 0.25);
+        }
+
+        .love-note:active {
+            transform: scale(0.97);
+        }
+
+        /* Runaway No Button Smooth Jump */
+        #no-btn {
+            transition: left 0.26s cubic-bezier(0.34, 1.56, 0.64, 1),
+                        top 0.26s cubic-bezier(0.34, 1.56, 0.64, 1),
+                        transform 0.2s ease;
+            z-index: 45;
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        #yes-btn {
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Celebration Kitty Animations */
+        @keyframes kittyBounce {
+            0%, 100% { transform: translateY(0) scale(1, 1); }
+            30% { transform: translateY(-24px) scale(0.95, 1.06); }
+            50% { transform: translateY(0) scale(1.06, 0.94); }
+            70% { transform: translateY(-10px) scale(0.98, 1.02); }
+        }
+
+        @keyframes waveLeft {
+            0%, 100% { transform: rotate(0deg); }
+            50% { transform: rotate(-28deg); }
+        }
+
+        @keyframes waveRight {
+            0%, 100% { transform: rotate(0deg); }
+            50% { transform: rotate(28deg); }
+        }
+
+        @keyframes tailWag {
+            0%, 100% { transform: rotate(-10deg); }
+            50% { transform: rotate(18deg); }
+        }
+
+        @keyframes popSpeech {
+            0% { transform: scale(0.4) translateY(20px); opacity: 0; }
+            70% { transform: scale(1.08) translateY(-4px); opacity: 1; }
+            100% { transform: scale(1) translateY(0); opacity: 1; }
+        }
+
+        @keyframes heartPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.22); }
+        }
+
+        .kitty-bounce {
+            animation: kittyBounce 1.35s ease-in-out infinite;
+            transform-origin: bottom center;
+        }
+
+        .paw-left {
+            transform-origin: 72px 135px;
+            animation: waveLeft 0.55s ease-in-out infinite;
+        }
+
+        .paw-right {
+            transform-origin: 148px 135px;
+            animation: waveRight 0.55s ease-in-out infinite;
+        }
+
+        .kitty-tail {
+            transform-origin: 155px 168px;
+            animation: tailWag 0.8s ease-in-out infinite;
+        }
+
+        .speech-bubble-pop {
+            animation: popSpeech 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+
+        .heart-beat {
+            animation: heartPulse 0.9s ease-in-out infinite;
+            transform-origin: center;
+        }
+
+        /* Floating background particles */
+        @keyframes riseUp {
+            0% {
+                transform: translateY(105vh) scale(0.6) rotate(0deg);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.75;
+            }
+            85% {
+                opacity: 0.75;
+            }
+            100% {
+                transform: translateY(-15vh) scale(1.1) rotate(25deg);
+                opacity: 0;
+            }
+        }
+
+        .floating-particle {
+            position: fixed;
+            bottom: -40px;
+            pointer-events: none;
+            z-index: 1;
+            animation: riseUp linear forwards;
+        }
+    </style>
+</head>
+<body class="relative min-h-screen selection:bg-pink-200 selection:text-pink-900">
+
+    <!-- Background Ambient Floating Hearts Container -->
+    <div id="ambient-particles" class="fixed inset-0 pointer-events-none overflow-hidden z-0"></div>
+
+    <!-- ========================================================= -->
+    <!-- MAIN APOLOGY EXPERIENCE VIEW                              -->
+    <!-- ========================================================= -->
+    <main id="apology-page" class="relative z-10 transition-all duration-700">
+        
+        <!-- Multi-Layer Parallax Decorative Background Elements -->
+        <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+            <!-- Back Layer (Slowest Parallax) -->
+            <div class="parallax-layer absolute top-12 left-[6%] opacity-70" data-speed-x="15" data-speed-y="0.12">
+                <svg class="w-28 h-16 text-white drop-shadow-sm animate-float-slow" viewBox="0 0 120 65" fill="currentColor">
+                    <path d="M25,55 H95 A20,20 0 0,0 95,15 A25,25 0 0,0 50,10 A20,20 0 0,0 25,55 Z"/>
+                </svg>
+            </div>
+            <div class="parallax-layer absolute top-36 right-[8%] opacity-75" data-speed-x="-18" data-speed-y="0.15">
+                <svg class="w-32 h-20 text-purple-100 drop-shadow-sm animate-float-reverse" viewBox="0 0 120 65" fill="currentColor">
+                    <path d="M25,55 H95 A20,20 0 0,0 95,15 A25,25 0 0,0 50,10 A20,20 0 0,0 25,55 Z"/>
+                </svg>
+            </div>
+
+            <!-- Mid Layer (Medium Parallax) -->
+            <div class="parallax-layer absolute top-[28%] left-[10%]" data-speed-x="30" data-speed-y="0.25">
+                <span class="text-3xl opacity-75 select-none animate-float-slow inline-block">✨</span>
+            </div>
+            <div class="parallax-layer absolute top-[45%] right-[12%]" data-speed-x="-32" data-speed-y="0.28">
+                <span class="text-4xl opacity-75 select-none animate-float-reverse inline-block">🌸</span>
+            </div>
+            <div class="parallax-layer absolute top-[68%] left-[8%]" data-speed-x="25" data-speed-y="0.22">
+                <span class="text-3xl opacity-70 select-none animate-float-slow inline-block">🧸</span>
+            </div>
+
+            <!-- Front Layer (Fastest Parallax) -->
+            <div class="parallax-layer absolute top-[20%] right-[22%]" data-speed-x="-48" data-speed-y="0.4">
+                <svg class="w-8 h-8 text-pink-300 animate-float-slow" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+            </div>
+            <div class="parallax-layer absolute top-[55%] left-[18%]" data-speed-x="45" data-speed-y="0.38">
+                <svg class="w-7 h-7 text-purple-300 animate-float-reverse" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2L14.8 8.8L22 9.3L16.5 14L18.2 21L12 17.3L5.8 21L7.5 14L2 9.3L9.2 8.8L12 2Z"/>
+                </svg>
+            </div>
+            <div class="parallax-layer absolute bottom-[18%] right-[14%]" data-speed-x="-40" data-speed-y="0.35">
+                <span class="text-3xl opacity-80 select-none animate-float-slow inline-block">💌</span>
+            </div>
+        </div>
+
+        <!-- SECTION 1: HERO / APOLOGY OPENING -->
+        <section class="relative min-h-screen flex flex-col items-center justify-center px-5 py-16 text-center">
+            <div class="max-w-xl w-full pastel-card rounded-3xl p-8 sm:p-12 relative overflow-hidden">
+                <!-- Decorative top corner ribbon/hearts -->
+                <div class="flex justify-center mb-4">
+                    <div class="w-20 h-20 rounded-full bg-pink-100 border-2 border-pink-200 flex items-center justify-center shadow-inner animate-float-slow">
+                        <span class="text-4xl">🥺</span>
+                    </div>
+                </div>
+
+                <span class="inline-block px-4 py-1.5 rounded-full bg-pink-100/90 text-pink-600 text-xs sm:text-sm font-bold tracking-wide uppercase mb-4">
+                    A Little Note From Me
+                </span>
+
+                <h1 class="font-script text-4xl sm:text-6xl text-pink-500 mb-5 leading-tight drop-shadow-sm">
+                    I'm So Sorry, My Sweet Darling
+                </h1>
+
+                <p class="font-display text-base sm:text-lg text-[#6E5663] leading-relaxed mb-7 font-medium">
+                    I know I upset you and I'm very sorry for that my sweet girl
+                </p>
+
+                <div class="inline-flex items-center gap-2 text-pink-500 font-semibold text-sm animate-bounce mt-2">
+                    <span>Scroll down gently</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: HEARTFELT MESSAGE CARDS & TAP-TO-OPEN NOTES -->
+        <section class="relative py-16 px-5 max-w-3xl mx-auto space-y-12">
+            
+            <!-- Heartfelt Apology Card -->
+            <div class="reveal-card pastel-card rounded-3xl p-7 sm:p-10 text-center">
+                <div class="text-3xl mb-3">🌻</div>
+                <h2 class="font-display text-2xl sm:text-3xl font-bold text-pink-600 mb-4">
+                    I Never Wanted to make you sad
+                </h2>
+                <p class="text-[#6E5663] text-base sm:text-lg leading-relaxed max-w-xl mx-auto">
+                    Sometimes I mess up or do the wrong thing, and I'm truly sorry. Your feelings matter so much to me, and I promise to listen better, care deeper, and always keep you  <span class="font-bold text-pink-500">happy and smiling</span>.
+                </p>
+            </div>
+
+            <!-- Interactive "Tap to Open" Love Notes -->
+            <div class="reveal-card space-y-5">
+                <div class="text-center">
+                    <h3 class="font-display text-xl sm:text-2xl font-bold text-purple-600">
+                        Little Reminders For You ✨
+                    </h3>
+                    <p class="text-sm text-[#856D7A] mt-1">Tap each envelope to open a secret note</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5">
+                    <!-- Note 1 -->
+                    <div class="love-note pastel-card rounded-2xl p-6 text-center flex flex-col items-center justify-center min-h-[165px]" onclick="toggleLoveNote(this)">
+                        <div class="note-front">
+                            <span class="text-4xl block mb-2">💌</span>
+                            <span class="font-display font-bold text-pink-500 text-sm">Tap to open #1</span>
+                        </div>
+                        <div class="note-back hidden">
+                            <span class="text-2xl block mb-1.5">☀️</span>
+                            <p class="text-sm font-semibold text-[#5E4B56] leading-snug">
+                                Your smile literally always takes my breath away
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Note 2 -->
+                    <div class="love-note pastel-card rounded-2xl p-6 text-center flex flex-col items-center justify-center min-h-[165px]" onclick="toggleLoveNote(this)">
+                        <div class="note-front">
+                            <span class="text-4xl block mb-2">🍓</span>
+                            <span class="font-display font-bold text-pink-500 text-sm">Tap to open #2</span>
+                        </div>
+                        <div class="note-back hidden">
+                            <span class="text-2xl block mb-1.5">🍨</span>
+                            <p class="text-sm font-semibold text-[#5E4B56] leading-snug">
+                                I owe you so many hugs, makeouts and cuddles
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Note 3 -->
+                    <div class="love-note pastel-card rounded-2xl p-6 text-center flex flex-col items-center justify-center min-h-[165px]" onclick="toggleLoveNote(this)">
+                        <div class="note-front">
+                            <span class="text-4xl block mb-2">🎀</span>
+                            <span class="font-display font-bold text-pink-500 text-sm">Tap to open #3</span>
+                        </div>
+                        <div class="note-back hidden">
+                            <span class="text-2xl block mb-1.5">💖</span>
+                            <p class="text-sm font-semibold text-[#5E4B56] leading-snug">
+                                Even on my clumsiest days, loving you is the easiest thing I do.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: INTERACTIVE QUESTION SECTION -->
+        <section id="question-section" class="relative min-h-[85vh] flex flex-col items-center justify-center px-5 py-20 text-center">
+            <div class="reveal-card pastel-card rounded-3xl p-8 sm:p-12 max-w-lg w-full relative">
+                
+                <!-- Cute Pleading Bear/Cat Icon -->
+                <div id="question-emoji" class="text-6xl mb-4 transition-transform duration-300 inline-block">
+                    🐾
+                </div>
+
+                <h2 class="font-script text-3xl sm:text-5xl text-pink-500 mb-3 leading-snug">
+                    Are you still mad at me?
+                </h2>
+
+                <!-- Dynamic Pleading Subtitle -->
+                <p id="pleading-text" class="font-display text-base sm:text-lg text-[#785F6D] font-semibold min-h-[28px] mb-8 transition-all duration-300">
+                    Be honest, I promise I'll be extra sweet! 🥺
+                </p>
+
+                <!-- Buttons Container -->
+                <div class="flex flex-wrap items-center justify-center gap-4 sm:gap-5 min-h-[68px]">
+                    <!-- YES BUTTON (Triggers Kitty Celebration Page) -->
+                    <button 
+                        id="yes-btn"
+                        onclick="triggerCelebration()"
+                        class="px-7 sm:px-8 py-3.5 rounded-2xl bg-gradient-to-r from-pink-400 to-rose-400 hover:from-pink-500 hover:to-rose-500 text-white font-display font-bold text-lg shadow-lg shadow-pink-300/50 hover:shadow-pink-400/60 transform hover:scale-105 active:scale-95 transition-all duration-200 cursor-pointer">
+                        Yes 💕
+                    </button>
+
+                    <!-- NO BUTTON (Playfully dodges & jumps around the phone/desktop screen!) -->
+                    <button 
+                        id="no-btn"
+                        type="button"
+                        class="px-7 sm:px-8 py-3.5 rounded-2xl bg-purple-100 hover:bg-purple-200 active:bg-purple-200 text-purple-700 border-2 border-purple-200 font-display font-bold text-lg shadow-md cursor-pointer select-none">
+                        No 😤
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ========================================================= -->
+    <!-- CELEBRATION VIEW ("NEW PAGE" WHEN YES IS CLICKED)         -->
+    <!-- ========================================================= -->
+    <section id="celebration-page" class="fixed inset-0 z-50 hidden flex-col items-center justify-center px-5 py-8 text-center overflow-y-auto"
+        style="background: linear-gradient(135deg, #FFF0F5 0%, #FFE4EE 45%, #F2E6FF 100%);">
+        
+        <!-- Confetti / Hearts Canvas -->
+        <canvas id="confetti-canvas" class="fixed inset-0 pointer-events-none z-10"></canvas>
+
+        <!-- Celebration Card Content -->
+        <div class="relative z-20 max-w-md w-full pastel-card rounded-3xl p-7 sm:p-10 flex flex-col items-center shadow-2xl border-pink-200">
+            
+            <!-- Speech Bubble Saying YAYYY!! -->
+            <div class="speech-bubble-pop relative bg-white border-2 border-pink-300 rounded-3xl px-7 py-3.5 shadow-md mb-4">
+                <span class="font-script text-4xl sm:text-5xl text-pink-500 tracking-wide block">
+                    YAYYY!! 🎉
+                </span>
+                <!-- Speech bubble tail -->
+                <div class="w-4 h-4 bg-white border-r-2 border-b-2 border-pink-300 transform rotate-45 mx-auto -mb-5 mt-1"></div>
+            </div>
+
+            <!-- Adorable Animated Happy Kitty SVG -->
+            <div class="w-52 h-52 sm:w-60 sm:h-60 my-2 flex items-center justify-center">
+                <svg class="w-full h-full overflow-visible kitty-bounce" viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Floating Mini Hearts around Kitty -->
+                    <path class="heart-beat" d="M35 55 C35 48, 25 48, 25 55 C25 62, 35 68, 35 68 C35 68, 45 62, 45 55 C45 48, 35 48, 35 55 Z" fill="#FF6B95"/>
+                    <path class="heart-beat" style="animation-delay: 0.3s;" d="M185 48 C185 41, 175 41, 175 48 C175 55, 185 61, 185 61 C185 61, 195 55, 195 48 C195 41, 185 41, 185 48 Z" fill="#FF8FB1"/>
+                    <path class="heart-beat" style="animation-delay: 0.6s;" d="M192 115 C192 110, 184 110, 184 115 C184 120, 192 125, 192 125 C192 125, 200 120, 200 115 C200 110, 192 110, 192 115 Z" fill="#C084FC"/>
+
+                    <!-- Wagging Tail -->
+                    <path class="kitty-tail" d="M150 172 Q188 162 182 132 Q178 122 170 130 Q172 152 146 160 Z" fill="#FFFFFF" stroke="#F4B8CC" stroke-width="3.5" stroke-linecap="round"/>
+
+                    <!-- Soft Shadow under Kitty -->
+                    <ellipse cx="110" cy="198" rx="52" ry="10" fill="#F3C6D7" opacity="0.6"/>
+
+                    <!-- Kitty Body -->
+                    <path d="M68 135 C60 165, 65 190, 110 190 C155 190, 160 165, 152 135 Z" fill="#FFFFFF" stroke="#F4B8CC" stroke-width="3.5"/>
+                    <!-- Cute Pink Belly Patch -->
+                    <ellipse cx="110" cy="162" rx="24" ry="20" fill="#FFF0F5"/>
+
+                    <!-- Left Waving Paw -->
+                    <g class="paw-left">
+                        <rect x="36" y="112" width="38" height="22" rx="11" transform="rotate(-25 55 123)" fill="#FFFFFF" stroke="#F4B8CC" stroke-width="3.5"/>
+                        <circle cx="42" cy="117" r="3.5" fill="#FFB6C1"/>
+                    </g>
+
+                    <!-- Right Waving Paw -->
+                    <g class="paw-right">
+                        <rect x="146" y="112" width="38" height="22" rx="11" transform="rotate(25 165 123)" fill="#FFFFFF" stroke="#F4B8CC" stroke-width="3.5"/>
+                        <circle cx="178" cy="117" r="3.5" fill="#FFB6C1"/>
+                    </g>
+
+                    <!-- Little Feet -->
+                    <ellipse cx="86" cy="188" rx="15" ry="9" fill="#FFFFFF" stroke="#F4B8CC" stroke-width="3.5"/>
+                    <ellipse cx="134" cy="188" rx="15" ry="9" fill="#FFFFFF" stroke="#F4B8CC" stroke-width="3.5"/>
+
+                    <!-- Kitty Left Ear -->
+                    <path d="M58 78 L50 32 L90 56 Z" fill="#FFFFFF" stroke="#F4B8CC" stroke-width="3.5" stroke-linejoin="round"/>
+                    <path d="M63 72 L57 42 L83 58 Z" fill="#FFC2D6"/>
+
+                    <!-- Kitty Right Ear -->
+                    <path d="M162 78 L170 32 L130 56 Z" fill="#FFFFFF" stroke="#F4B8CC" stroke-width="3.5" stroke-linejoin="round"/>
+                    <path d="M157 72 L163 42 L137 58 Z" fill="#FFC2D6"/>
+
+                    <!-- Cute Pink Bow on Right Ear -->
+                    <g transform="translate(148, 45) rotate(22)">
+                        <path d="M0 0 L-14 -9 L-14 9 Z" fill="#FF6B95"/>
+                        <path d="M0 0 L14 -9 L14 9 Z" fill="#FF6B95"/>
+                        <circle cx="0" cy="0" r="4.5" fill="#FF9EBB"/>
+                    </g>
+
+                    <!-- Kitty Head -->
+                    <ellipse cx="110" cy="96" rx="58" ry="46" fill="#FFFFFF" stroke="#F4B8CC" stroke-width="3.5"/>
+
+                    <!-- Heart Eyes! -->
+                    <path d="M84 92 C84 85, 73 85, 73 92 C73 99, 84 106, 84 106 C84 106, 95 99, 95 92 C95 85, 84 85, 84 92 Z" fill="#FF5C8A"/>
+                    <path d="M136 92 C136 85, 125 85, 125 92 C125 99, 136 106, 136 106 C136 106, 147 99, 147 92 C147 85, 136 85, 136 92 Z" fill="#FF5C8A"/>
+
+                    <!-- Rosy Blushing Cheeks -->
+                    <ellipse cx="68" cy="108" rx="10" ry="6" fill="#FFB3C6" opacity="0.75"/>
+                    <ellipse cx="152" cy="108" rx="10" ry="6" fill="#FFB3C6" opacity="0.75"/>
+
+                    <!-- Cute Little Nose -->
+                    <ellipse cx="110" cy="105" rx="4.5" ry="3.2" fill="#FF8FA3"/>
+
+                    <!-- Happy Open Cat Mouth (:3) -->
+                    <path d="M101 111 Q105.5 116 110 111 Q114.5 116 119 111" stroke="#6E4E5B" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+                    <path d="M104 113 Q110 124 116 113 Z" fill="#FF8FA3"/>
+
+                    <!-- Whiskers -->
+                    <line x1="42" y1="96" x2="58" y2="99" stroke="#E5A9BE" stroke-width="2.5" stroke-linecap="round"/>
+                    <line x1="40" y1="106" x2="57" y2="106" stroke="#E5A9BE" stroke-width="2.5" stroke-linecap="round"/>
+                    <line x1="178" y1="96" x2="162" y2="99" stroke="#E5A9BE" stroke-width="2.5" stroke-linecap="round"/>
+                    <line x1="180" y1="106" x2="163" y2="106" stroke="#E5A9BE" stroke-width="2.5" stroke-linecap="round"/>
+                </svg>
+            </div>
+
+            <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-pink-600 mb-2">
+                Best future gf and mommy Ever 💖
+            </h2>
+
+            <p class="text-[#6E5663] text-base sm:text-lg font-medium leading-relaxed mb-6">
+                Thank you for forgiving me, my darling I won't promise you anything but i'll try not to dissapoint you and make you sad in the future 🙃🤗
+            </p>
+
+            <!-- Cute Love Badge -->
+            <div class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-pink-100 text-pink-600 font-bold text-sm shadow-inner">
+                <span>I Like you so muchhh</span>
+                <span class="heart-beat inline-block">❤️</span>
+            </div>
+        </div>
+
+        <!-- Subtle Replay Button in Corner -->
+        <button 
+            onclick="resetExperience()"
+            class="fixed bottom-5 right-5 z-30 px-4 py-2 rounded-full bg-white/80 hover:bg-white text-pink-500 text-xs font-bold shadow-md border border-pink-200 backdrop-blur-sm transition hover:scale-105 cursor-pointer">
+            ↻ Replay
+        </button>
+    </section>
+
+    <script>
+        /* =========================================================
+           1. AMBIENT FLOATING HEARTS & SPARKLES GENERATOR
+        ========================================================= */
+        const particleContainer = document.getElementById('ambient-particles');
+        const ambientSymbols = ['💗', '💖', '🌸', '✨', '💕', '🌷', '🤍'];
+
+        function createAmbientParticle() {
+            const el = document.createElement('span');
+            el.className = 'floating-particle select-none';
+            el.textContent = ambientSymbols[Math.floor(Math.random() * ambientSymbols.length)];
+            
+            const size = Math.random() * 14 + 14; // 14px to 28px
+            const leftPos = Math.random() * 100; // 0% to 100%
+            const duration = Math.random() * 8 + 9; // 9s to 17s
+
+            el.style.fontSize = `${size}px`;
+            el.style.left = `${leftPos}vw`;
+            el.style.animationDuration = `${duration}s`;
+
+            particleContainer.appendChild(el);
+
+            setTimeout(() => {
+                el.remove();
+            }, duration * 1000);
+        }
+
+        // Spawn ambient hearts gently
+        setInterval(createAmbientParticle, 1100);
+        for (let i = 0; i < 7; i++) {
+            setTimeout(createAmbientParticle, i * 350);
+        }
+
+        /* =========================================================
+           2. MULTI-LAYER PARALLAX (SCROLL + MOUSE + TOUCH DRAG)
+        ========================================================= */
+        const parallaxLayers = document.querySelectorAll('.parallax-layer');
+        let pointerX = 0;
+        let pointerY = 0;
+        let scrollY = window.scrollY;
+
+        window.addEventListener('mousemove', (e) => {
+            pointerX = (e.clientX / window.innerWidth) - 0.5;
+            pointerY = (e.clientY / window.innerHeight) - 0.5;
+            updateParallax();
+        }, { passive: true });
+
+        window.addEventListener('touchmove', (e) => {
+            if (e.touches && e.touches.length > 0) {
+                pointerX = (e.touches[0].clientX / window.innerWidth) - 0.5;
+                pointerY = (e.touches[0].clientY / window.innerHeight) - 0.5;
+                updateParallax();
+            }
+        }, { passive: true });
+
+        window.addEventListener('scroll', () => {
+            scrollY = window.scrollY;
+            updateParallax();
+        }, { passive: true });
+
+        function updateParallax() {
+            parallaxLayers.forEach((layer) => {
+                const speedX = parseFloat(layer.dataset.speedX) || 20;
+                const speedY = parseFloat(layer.dataset.speedY) || 0.2;
+
+                const offsetX = pointerX * speedX;
+                const offsetY = (pointerY * speedX * 0.6) - (scrollY * speedY);
+
+                layer.style.transform = `translate3d(${offsetX}px, ${offsetY}px, 0)`;
+            });
+        }
+
+        /* =========================================================
+           3. SCROLL REVEAL FOR CARDS
+        ========================================================= */
+        const revealCards = document.querySelectorAll('.reveal-card');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.15 });
+
+        revealCards.forEach(card => observer.observe(card));
+
+        /* =========================================================
+           4. INTERACTIVE "TAP TO OPEN" LOVE NOTES
+        ========================================================= */
+        function toggleLoveNote(card) {
+            const front = card.querySelector('.note-front');
+            const back = card.querySelector('.note-back');
+            
+            if (front.classList.contains('hidden')) {
+                front.classList.remove('hidden');
+                back.classList.add('hidden');
+                card.style.background = 'rgba(255, 255, 255, 0.78)';
+            } else {
+                front.classList.add('hidden');
+                back.classList.remove('hidden');
+                card.style.background = 'rgba(255, 240, 246, 0.95)';
+            }
+        }
+
+        /* =========================================================
+           5. RUNAWAY "NO" BUTTON & PLEADING MESSAGES
+        ========================================================= */
+        const noBtn = document.getElementById('no-btn');
+        const yesBtn = document.getElementById('yes-btn');
+        const pleadingText = document.getElementById('pleading-text');
+        const questionEmoji = document.getElementById('question-emoji');
+
+        const noMessages = [
+            "No",
+            "Are you sure?",
+            "no wayyyy 🥺",
+            "darling please?",
+            "You can't catch me ",
+            "Okay fine, press Yes 💕"
+        ];
+
+        const pleadingMessages = [
+            "Wait are you sure? 🥺",
+            "No wayyyy 😒",
+            "Please don't stay mad at meee 😭💕",
+            "I'll give you a bicep pic 😋",
+            "Look how shiny the Yes button is! 😁",
+            "My heart can't take it, press Yes! 🥲",
+            
+        ];
+
+        const pleadingEmojis = ['🥺', '😿', '🧸', '🍓', '🙏', '😭', '💗'];
+        let dodgeCount = 0;
+        let lastDodgeTime = 0;
+
+        function dodgeNoButton(e) {
+            if (e) {
+                e.preventDefault();
+                e.stopPropagation();
+            }
+
+            // Debounce rapid duplicate triggers (e.g., pointerdown + touchstart + click on mobile)
+            const now = Date.now();
+            if (now - lastDodgeTime < 140) return;
+            lastDodgeTime = now;
+
+            dodgeCount++;
+
+            // Update the "No" button text using your custom noMessages list
+            const btnMsgIndex = Math.min(dodgeCount, noMessages.length - 1);
+            noBtn.textContent = noMessages[btnMsgIndex];
+
+            // Update cute pleading text and emoji
+            const msgIndex = (dodgeCount - 1) % pleadingMessages.length;
+            pleadingText.textContent = pleadingMessages[msgIndex];
+            questionEmoji.textContent = pleadingEmojis[msgIndex];
+            questionEmoji.style.transform = 'scale(1.2) rotate(-8deg)';
+            setTimeout(() => {
+                questionEmoji.style.transform = 'scale(1) rotate(0deg)';
+            }, 250);
+
+            // Slightly grow the "Yes" button each time she tries "No" (capped for mobile screens)
+            const newScale = Math.min(1 + dodgeCount * 0.05, 1.3);
+            yesBtn.style.transform = `scale(${newScale})`;
+
+            // Move the "No" button to fixed viewport positioning so it jumps anywhere on phone/desktop screen
+            if (noBtn.style.position !== 'fixed') {
+                const rect = noBtn.getBoundingClientRect();
+                noBtn.style.position = 'fixed';
+                noBtn.style.left = `${rect.left}px`;
+                noBtn.style.top = `${rect.top}px`;
+                noBtn.style.margin = '0';
+            }
+
+            // Use visualViewport when available for accurate mobile browser screen bounds
+            const vpWidth = window.visualViewport ? window.visualViewport.width : window.innerWidth;
+            const vpHeight = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+
+            const safePadding = 18;
+            const btnRect = noBtn.getBoundingClientRect();
+            const btnWidth = btnRect.width || noBtn.offsetWidth || 108;
+            const btnHeight = btnRect.height || noBtn.offsetHeight || 52;
+
+            const minX = safePadding;
+            const minY = safePadding;
+            const maxX = Math.max(minX, vpWidth - btnWidth - safePadding);
+            const maxY = Math.max(minY, vpHeight - btnHeight - safePadding);
+
+            const currentX = parseFloat(noBtn.style.left) || 0;
+            const currentY = parseFloat(noBtn.style.top) || 0;
+            const yesRect = yesBtn.getBoundingClientRect();
+
+            let nextX = minX;
+            let nextY = minY;
+
+            // Pick a new random position far from current tap and avoiding overlap with the Yes button
+            for (let attempt = 0; attempt < 25; attempt++) {
+                const candidateX = Math.floor(Math.random() * (maxX - minX + 1)) + minX;
+                const candidateY = Math.floor(Math.random() * (maxY - minY + 1)) + minY;
+
+                const distFromCurrent = Math.hypot(candidateX - currentX, candidateY - currentY);
+                const overlapsYes = !(
+                    candidateX + btnWidth + 12 < yesRect.left ||
+                    candidateX - 12 > yesRect.right ||
+                    candidateY + btnHeight + 12 < yesRect.top ||
+                    candidateY - 12 > yesRect.bottom
+                );
+
+                nextX = candidateX;
+                nextY = candidateY;
+
+                if (distFromCurrent > 85 && !overlapsYes) {
+                    break;
+                }
+            }
+
+            noBtn.style.left = `${nextX}px`;
+            noBtn.style.top = `${nextY}px`;
+        }
+
+        // Trigger dodge reliably on desktop hover/click AND mobile touch/pointer taps
+        noBtn.addEventListener('pointerdown', (e) => {
+            if (e.pointerType === 'touch' || e.pointerType === 'pen') {
+                dodgeNoButton(e);
+            }
+        });
+        noBtn.addEventListener('touchstart', dodgeNoButton, { passive: false });
+        noBtn.addEventListener('mouseover', dodgeNoButton);
+        noBtn.addEventListener('click', dodgeNoButton);
+
+        /* =========================================================
+           6. CELEBRATION PAGE & CONFETTI HEARTS EXPLOSION
+        ========================================================= */
+        const apologyPage = document.getElementById('apology-page');
+        const celebrationPage = document.getElementById('celebration-page');
+        const canvas = document.getElementById('confetti-canvas');
+        const ctx = canvas.getContext('2d');
+
+        let confettiPieces = [];
+        let animationFrameId = null;
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+
+        function createConfettiBurst() {
+            resizeCanvas();
+            confettiPieces = [];
+            const colors = ['#FF6B95', '#FF9EBB', '#FFD166', '#C084FC', '#72EFDD', '#FF85A1'];
+            const shapes = ['heart', 'circle', 'sparkle'];
+
+            for (let i = 0; i < 110; i++) {
+                confettiPieces.push({
+                    x: canvas.width / 2 + (Math.random() - 0.5) * 160,
+                    y: canvas.height / 2 + (Math.random() - 0.5) * 100,
+                    vx: (Math.random() - 0.5) * 14,
+                    vy: (Math.random() - 0.75) * 15,
+                    size: Math.random() * 9 + 6,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    shape: shapes[Math.floor(Math.random() * shapes.length)],
+                    rotation: Math.random() * 360,
+                    rotationSpeed: (Math.random() - 0.5) * 8,
+                    gravity: 0.22 + Math.random() * 0.1
+                });
+            }
+        }
+
+        function drawHeart(x, y, size, color, rotation) {
+            ctx.save();
+            ctx.translate(x, y);
+            ctx.rotate((rotation * Math.PI) / 180);
+            ctx.fillStyle = color;
+            ctx.beginPath();
+            const topCurveHeight = size * 0.3;
+            ctx.moveTo(0, topCurveHeight);
+            ctx.bezierCurveTo(0, 0, -size / 2, 0, -size / 2, topCurveHeight);
+            ctx.bezierCurveTo(-size / 2, (size + topCurveHeight) / 2, 0, (size + topCurveHeight) / 1.4, 0, size);
+            ctx.bezierCurveTo(0, (size + topCurveHeight) / 1.4, size / 2, (size + topCurveHeight) / 2, size / 2, topCurveHeight);
+            ctx.bezierCurveTo(size / 2, 0, 0, 0, 0, topCurveHeight);
+            ctx.closePath();
+            ctx.fill();
+            ctx.restore();
+        }
+
+        function animateConfetti() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            confettiPieces.forEach((p) => {
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += p.gravity;
+                p.vx *= 0.99;
+                p.rotation += p.rotationSpeed;
+
+                if (p.shape === 'heart') {
+                    drawHeart(p.x, p.y, p.size * 1.4, p.color, p.rotation);
+                } else {
+                    ctx.save();
+                    ctx.translate(p.x, p.y);
+                    ctx.rotate((p.rotation * Math.PI) / 180);
+                    ctx.fillStyle = p.color;
+                    ctx.beginPath();
+                    ctx.arc(0, 0, p.size / 2, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.restore();
+                }
+
+                // Recycle gently from top so celebration stays lively
+                if (p.y > canvas.height + 30) {
+                    p.y = -20;
+                    p.x = Math.random() * canvas.width;
+                    p.vy = Math.random() * 3 + 2;
+                    p.vx = (Math.random() - 0.5) * 3;
+                }
+            });
+
+            animationFrameId = requestAnimationFrame(animateConfetti);
+        }
+
+        function triggerCelebration() {
+            // Hide runaway button if it moved to fixed position
+            noBtn.style.display = 'none';
+
+            // Transition smoothly to the new celebration page
+            apologyPage.style.opacity = '0';
+            setTimeout(() => {
+                apologyPage.classList.add('hidden');
+                celebrationPage.classList.remove('hidden');
+                celebrationPage.classList.add('flex');
+                createConfettiBurst();
+                animateConfetti();
+            }, 350);
+        }
+
+        function resetExperience() {
+            if (animationFrameId) cancelAnimationFrame(animationFrameId);
+            celebrationPage.classList.add('hidden');
+            celebrationPage.classList.remove('flex');
+
+            // Reset No button & counters
+            dodgeCount = 0;
+            noBtn.textContent = noMessages[0];
+            noBtn.style.display = 'inline-block';
+            noBtn.style.position = 'static';
+            noBtn.style.left = '';
+            noBtn.style.top = '';
+            yesBtn.style.transform = 'scale(1)';
+            pleadingText.textContent = "Be honest... I promise I'll be extra sweet! 🥺";
+            questionEmoji.textContent = '🐾';
+
+            apologyPage.classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            setTimeout(() => {
+                apologyPage.style.opacity = '1';
+            }, 50);
+        }
+    </script>
+</body>
+</html>
